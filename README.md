@@ -1,4 +1,6 @@
-# TouchBar Terminal 1.0
+# UbuntoTouchBar Terminal 1.0
+
+> **Author**: Made by Enrovix AI
 
 A compact local terminal for an Intel MacBook Pro Touch Bar running Ubuntu/T2 Linux headlessly.
 

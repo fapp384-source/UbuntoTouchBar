@@ -2,6 +2,7 @@
 name = "touchbar-terminal"
 version = "1.0.0"
 edition = "2021"
+authors = ["Enrovix AI"]
 description = "A secure, PTY-backed terminal rendered on the MacBook Pro Touch Bar under Linux"
 license = "MIT"
 
