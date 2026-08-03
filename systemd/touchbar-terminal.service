@@ -1,0 +1,26 @@
+[Unit]
+Description=Secure terminal on MacBook Pro Touch Bar
+Documentation=file:/usr/local/share/doc/touchbar-terminal/README.md
+After=systemd-udev-settle.service systemd-user-sessions.service
+Wants=systemd-udev-settle.service
+Conflicts=tiny-dfr.service touchbar-control.service touchbar-c-terminal.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=-/sbin/modprobe appletbdrm
+ExecStart=/usr/local/sbin/touchbar-terminal --config /etc/touchbar-terminal/config.toml
+Restart=always
+RestartSec=2
+TimeoutStartSec=45
+TimeoutStopSec=5
+KillMode=control-group
+User=root
+Group=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=touchbar-terminal
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

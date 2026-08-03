@@ -1,0 +1,12 @@
+# Created by install.sh. This is an example only.
+username = "YOUR_UBUNTU_USERNAME"
+login_program = "/bin/login"
+font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+font_size = 19.0
+terminal_rows = 24
+scrollback_rows = 5000
+controls_width = 430
+brightness = 2
+idle_dim_seconds = 120
+idle_off_seconds = 600
+rescan_seconds = 3

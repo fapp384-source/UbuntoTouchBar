@@ -1,0 +1,22 @@
+name: Rust CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native dependencies
+        run: sudo apt-get update && sudo apt-get install -y libdrm-dev libudev-dev pkg-config
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Resolve dependencies
+        run: cargo generate-lockfile
+      - name: Test
+        run: cargo test --all-targets --locked
+      - name: Build release
+        run: cargo build --release --locked

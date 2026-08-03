@@ -1,0 +1,3 @@
+# Keep Touch Bar input and DRM nodes available before the service starts.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*Touch Bar*", TAG+="systemd"
+SUBSYSTEM=="drm", KERNEL=="card*", TAG+="systemd"

@@ -1,0 +1,24 @@
+[package]
+name = "touchbar-terminal"
+version = "1.0.0"
+edition = "2021"
+description = "A secure, PTY-backed terminal rendered on the MacBook Pro Touch Bar under Linux"
+license = "MIT"
+
+[dependencies]
+ab_glyph = "0.2"
+anyhow = "1"
+evdev = "0.13"
+libc = "0.2"
+parking_lot = "0.12"
+portable-pty = "0.9"
+serde = { version = "1", features = ["derive"] }
+signal-hook = "0.3"
+toml = "0.8"
+vt100 = "0.16"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
